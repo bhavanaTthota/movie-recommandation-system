@@ -1,7 +1,7 @@
 import pandas as pd
 import nltk
 
-df = pd.read_csv("movies.csv")
+df = pd.read_csv("movies.csv", usecols=['title', 'overview'])
 print(df.shape)
 print(df.columns)
 print(df.head(5))
@@ -39,14 +39,10 @@ print(len(vocab))
 print(X.shape)
 
 from sklearn.metrics.pairwise import cosine_similarity
-vectors = X.toarray()
-Similarity = cosine_similarity(vectors) 
-print(Similarity[df[df['title'].str.lower()=='avatar'].index[0]])
-
 
 def recommend(item_name, top_n=5):
     idx = df[df['title'].str.lower() == item_name.lower()].index[0]
-    scores = list(enumerate(Similarity[idx]))
+    scores = list(enumerate(cosine_similarity(X[idx], X).ravel()))
     scores = sorted(scores, key=lambda x: x[1], reverse=True)[1:top_n+1]
     return [df.iloc[i]['title'] for i, _ in scores]
 
