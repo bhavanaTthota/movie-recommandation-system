@@ -8,7 +8,7 @@ print(df.head(5))
 
 import re
 from nltk.corpus import stopwords
-
+nltk.download('stopwords')
 english = set(stopwords.words('english'))
 def remove(text):
     text=text.lower()
